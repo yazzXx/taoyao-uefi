@@ -1,0 +1,59 @@
+/** @file
+  GTDT (Generic Timer Description Table) for taoyao / SM7325.
+
+  The platform uses the ARMv8 generic timer with no memory-mapped counter
+  (CntControlBase == CntReadBase == 0), which is the normal case for an SoC
+  that does not expose CNTControlBase to non-secure software.
+
+  Interrupt numbers come from the device tree node "timer":
+      interrupts = <1 13 0xff08>, <1 14 0xff08>, <1 11 0xff08>, <1 12 0xff08>
+  i.e. PPI 13 (secure EL1), 14 (non-secure EL1), 11 (virtual EL1) and 12
+  (hypervisor). 0xff08 is GIC_TYPE_IRQ | GIC_LEVEL_SENSITIVE.
+
+  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+**/
+
+#include <IndustryStandard/Acpi60.h>
+#include <Platform.h>
+
+//
+// GTDT timer flags (ACPI 6.0, table 5-121):
+//   bit 0 : 0 = level triggered, 1 = edge triggered
+//   bit 1 : 0 = active high,     1 = active low
+// The device tree encodes 0xff08, which is level, active low.
+//
+#define TAOYAO_GTDT_TIMER_FLAGS  0x00000002
+
+typedef EFI_ACPI_6_0_GENERIC_TIMER_DESCRIPTION_TABLE  TAOYAO_GTDT_TABLE;
+
+// See the comment in Facp.aslc: the entry symbol is an alias of the table so
+// that the module contains no relocation at all.
+TAOYAO_GTDT_TABLE  Gtdt =
+{
+  {
+    EFI_ACPI_6_0_GENERIC_TIMER_DESCRIPTION_TABLE_SIGNATURE,
+    sizeof (EFI_ACPI_6_0_GENERIC_TIMER_DESCRIPTION_TABLE),
+    EFI_ACPI_6_0_GENERIC_TIMER_DESCRIPTION_TABLE_REVISION,
+    0,                                     // Checksum: recomputed on install
+    { TAOYAO_ACPI_OEM_ID },
+    TAOYAO_ACPI_OEM_TABLE_ID,
+    TAOYAO_ACPI_OEM_REVISION,
+    TAOYAO_ACPI_CREATOR_ID,
+    TAOYAO_ACPI_CREATOR_REVISION
+  },
+  0,                                       // CntControlBasePhysicalAddress
+  0,                                       // Reserved
+  TAOYAO_PPI_TIMER_SECURE,                 // Secure PL1 timer GSIV
+  TAOYAO_GTDT_TIMER_FLAGS,
+  TAOYAO_PPI_TIMER_NONSECURE,              // Non-secure PL1 timer GSIV
+  TAOYAO_GTDT_TIMER_FLAGS,
+  TAOYAO_PPI_TIMER_VIRTUAL,                // Virtual timer GSIV
+  TAOYAO_GTDT_TIMER_FLAGS,
+  TAOYAO_PPI_TIMER_HYPERVISOR,             // Non-secure PL2 (hypervisor) GSIV
+  TAOYAO_GTDT_TIMER_FLAGS,
+  0,                                       // CntReadBasePhysicalAddress
+  0,                                       // PlatformTimerCount (no GT block)
+  0                                        // PlatformTimerOffset
+};
+
+extern TAOYAO_GTDT_TABLE  ReferenceAcpiTable __attribute__ ((alias ("Gtdt")));

@@ -1,8 +1,14 @@
 # 04 — Analisis Kompatibilitas Windows 11 ARM64 (Preliminary)
 
 Dokumen ini menilai apa yang **dibutuhkan** Windows 11 ARM64 dan apa yang **sudah dimiliki**
-taoyao, berdasarkan bukti dari dokumen 01–03. Ini bukan klaim bahwa Windows akan boot.
+taoyao, berdasarkan bukti dari dokumen 01-03. Ini bukan klaim bahwa Windows akan boot.
 Tidak ada satu pun pengujian Windows yang telah dilakukan.
+
+> **Pembaruan Tahap 3.** Analisis di dokumen ini ditulis sebelum paket platform
+> ada. Status ACPI pada tabel di bawah ("belum ada") sudah tidak berlaku:
+> MADT, GTDT, FADT dan DSDT kini dibangun dan divalidasi byte-per-byte, lihat
+> `05-edk2-platform-and-acpi.md`. Sisa analisis (GOP, UFS, USB, kompatibilitas
+> driver) tidak berubah.
 
 ---
 

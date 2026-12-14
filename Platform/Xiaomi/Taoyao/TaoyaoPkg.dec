@@ -1,0 +1,21 @@
+## @file
+#  Package declaration for the Xiaomi 12 Lite (taoyao / SM7325) UEFI platform.
+#
+#  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+##
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = TaoyaoPkg
+  PACKAGE_GUID                   = ee4d3ef7-0a1b-44b9-8c32-0a358869c997
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
+
+[LibraryClasses]
+
+[Guids]
+
+[Protocols]
+
+[PcdsFixedAtBuild]

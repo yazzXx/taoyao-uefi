@@ -1,0 +1,51 @@
+## @file
+#  Flash device description for the Xiaomi 12 Lite (taoyao / SM7325).
+#
+#  This describes the UEFI FD region the vendor uefiplat.cfg declares:
+#
+#    [MemoryMap]  UEFI FD   0x9FC00000   0x00300000   BootServicesData
+#
+#  At this stage the volume contains the ACPI tables and nothing else, so the
+#  image is NOT bootable: there is no SEC, no PEI, no DXE core and no BDS yet.
+#  What it does prove is that the tables pack into a correctly formed FV that a
+#  DXE core can later find through the FV protocol, and that the resulting
+#  region matches the size the vendor firmware itself reserved.
+#
+#  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+##
+
+[Defines]
+  DEFINE FV_BLOCK_SIZE = 0x00001000
+
+#
+# The FD exactly covers the vendor's UEFI FD region.
+#
+[FD.TAOYAO]
+BaseAddress   = 0x9FC00000
+Size          = 0x00300000
+ErasePolarity = 1
+BlockSize     = 0x00001000
+NumBlocks     = 0x300
+
+0x00000000|0x00300000
+FV = TAOYAO_FV
+
+[FV.TAOYAO_FV]
+FvNameGuid         = b5d802a5-f445-48ec-b10d-846ea26709d4
+FvAlignment        = 16
+ERASE_POLARITY     = 1
+MEMORY_MAPPED      = TRUE
+
+INF RuleOverride=ACPITABLE Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables.inf
+
+#
+# One FFS file per ACPI table module: the .aslc tables become RAW ACPI sections
+# and the iasl output becomes a RAW ASL section. This is the same rule ArmVirt
+# and Bhyve use, and it is what MdeModulePkg's AcpiTableDxe scans for.
+#
+[Rule.Common.USER_DEFINED.ACPITABLE]
+  FILE FREEFORM = $(NAMED_GUID) {
+    RAW ACPI  |.acpi
+    RAW ASL   |.aml
+    UI   STRING = "$(MODULE_NAME)" Optional
+  }

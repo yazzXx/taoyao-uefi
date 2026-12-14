@@ -1,0 +1,65 @@
+# Build transcript - taoyao UEFI platform, ACPI table module
+#
+# Command:
+#   wsl -e bash <repo>/Scripts/build-taoyao.sh
+# which runs:
+#   cd /mnt/d/taoyao-build/edk2 && . ./edksetup.sh BaseTools
+#   build -a AARCH64 -t GCC -b DEBUG -p Platform/Xiaomi/Taoyao/TaoyaoPkg.dsc -n $(nproc)
+#
+# PACKAGES_PATH during the build:
+#   /mnt/d/taoyao-build/taoyao-src:/mnt/d/taoyao-build/edk2
+# where taoyao-src is a space-free symlink to this repository (edk2 refuses
+# spaces in PACKAGES_PATH), and the current directory is /mnt/d/taoyao-build/edk2.
+#
+# Result: 0 warnings, 0 errors; GenFds produced FV/TAOYAO.fd.
+# ---------------------------------------------------------------------------
+Build environment: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+SOURCE_DATE_EPOCH not set - using 1797243840
+Build start time: 17:24:00, Dec.14 2026
+
+WORKSPACE        = /mnt/d/taoyao-build/edk2
+PACKAGES_PATH    = /mnt/d/taoyao-build/taoyao-src:/mnt/d/taoyao-build/edk2
+EDK_TOOLS_PATH   = /mnt/d/taoyao-build/edk2/BaseTools
+CONF_PATH        = /mnt/d/taoyao-build/edk2/Conf
+PYTHON_COMMAND   = python3
+
+
+Processing meta-data .
+Architecture(s)  = AARCH64
+Build target     = DEBUG
+Toolchain        = GCC
+
+Active Platform          = /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/TaoyaoPkg.dsc
+. done!
+Building ... /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables.inf [AARCH64]
+"aarch64-linux-gnu-gcc" -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Facp.acpi.deps -c -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Facp.obj -x c -include AutoGen.h -fshort-wchar -fno-lto -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Facp.acpi.deps -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables -I/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG -I/mnt/d/taoyao-build/edk2/MdePkg -I/mnt/d/taoyao-build/edk2/MdePkg/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/UnitTest/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/Mock/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Library/MipiSysTLib/mipisyst/library/include -I/mnt/d/taoyao-build/edk2/MdePkg/Include/AArch64 -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/Include /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables/Facp.aslc
+"aarch64-linux-gnu-gcc" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Facp.dll -Wl,--emit-relocs -nostdlib -Wl,--gc-sections -u _ModuleEntryPoint -Wl,-e,_ModuleEntryPoint,-Map,/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG/TaoyaoAcpiTables.map -Wl,--entry,ReferenceAcpiTable -u _ModuleEntryPoint -Wl,--defsym=PECOFF_HEADER_SIZE=0 -Wl,--script=/mnt/d/taoyao-build/edk2/BaseTools/Scripts/GccBase.lds -z common-page-size=0x20 -Wl,--fatal-warnings -Wl,-z,noexecstack -Wl,-z,notext /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Facp.obj
+"GenFw" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Facp.acpi -c /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Facp.dll
+"aarch64-linux-gnu-gcc" -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Gtdt.acpi.deps -c -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Gtdt.obj -x c -include AutoGen.h -fshort-wchar -fno-lto -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Gtdt.acpi.deps -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables -I/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG -I/mnt/d/taoyao-build/edk2/MdePkg -I/mnt/d/taoyao-build/edk2/MdePkg/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/UnitTest/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/Mock/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Library/MipiSysTLib/mipisyst/library/include -I/mnt/d/taoyao-build/edk2/MdePkg/Include/AArch64 -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/Include /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables/Gtdt.aslc
+"aarch64-linux-gnu-gcc" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Gtdt.dll -Wl,--emit-relocs -nostdlib -Wl,--gc-sections -u _ModuleEntryPoint -Wl,-e,_ModuleEntryPoint,-Map,/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG/TaoyaoAcpiTables.map -Wl,--entry,ReferenceAcpiTable -u _ModuleEntryPoint -Wl,--defsym=PECOFF_HEADER_SIZE=0 -Wl,--script=/mnt/d/taoyao-build/edk2/BaseTools/Scripts/GccBase.lds -z common-page-size=0x20 -Wl,--fatal-warnings -Wl,-z,noexecstack -Wl,-z,notext /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Gtdt.obj
+"GenFw" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Gtdt.acpi -c /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Gtdt.dll
+"aarch64-linux-gnu-gcc" -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Madt.acpi.deps -c -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Madt.obj -x c -include AutoGen.h -fshort-wchar -fno-lto -MMD -MF /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Madt.acpi.deps -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables -I/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG -I/mnt/d/taoyao-build/edk2/MdePkg -I/mnt/d/taoyao-build/edk2/MdePkg/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/UnitTest/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Test/Mock/Include -I/mnt/d/taoyao-build/edk2/MdePkg/Library/MipiSysTLib/mipisyst/library/include -I/mnt/d/taoyao-build/edk2/MdePkg/Include/AArch64 -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao -I/mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/Include /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables/Madt.aslc
+"aarch64-linux-gnu-gcc" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Madt.dll -Wl,--emit-relocs -nostdlib -Wl,--gc-sections -u _ModuleEntryPoint -Wl,-e,_ModuleEntryPoint,-Map,/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/DEBUG/TaoyaoAcpiTables.map -Wl,--entry,ReferenceAcpiTable -u _ModuleEntryPoint -Wl,--defsym=PECOFF_HEADER_SIZE=0 -Wl,--script=/mnt/d/taoyao-build/edk2/BaseTools/Scripts/GccBase.lds -z common-page-size=0x20 -Wl,--fatal-warnings -Wl,-z,noexecstack -Wl,-z,notext /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Madt.obj
+"GenFw" -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Madt.acpi -c /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/./Madt.dll
+test -e /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Facp.acpi && GenSec -s EFI_SECTION_RAW -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.1.raw /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Facp.acpi
+test -e /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Gtdt.acpi && GenSec -s EFI_SECTION_RAW -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.2.raw /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Gtdt.acpi
+test -e /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Madt.acpi && GenSec -s EFI_SECTION_RAW -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.3.raw /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Madt.acpi
+GenFfs -t EFI_FV_FILETYPE_FREEFORM -g 3718f334-80ae-4839-94b2-67dc4bcef996 -o /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996.ffs -oi /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.1.raw -oi /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.2.raw -oi /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC1.3.raw -oi /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC2.1.raw -oi /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Ffs/3718f334-80ae-4839-94b2-67dc4bcef996TaoyaoAcpiTables/3718f334-80ae-4839-94b2-67dc4bcef996SEC3.ui
+
+Fd File Name:TAOYAO (/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/TAOYAO.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x300000
+   Region Name = FV
+
+Generating TAOYAO_FV FV
+#
+GUID cross reference file can be found at /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Guid.xref
+
+FV Space Information
+TAOYAO_FV [%Full] 3145728 (0x300000) total, 2288 (0x8f0) used, 3143440 (0x2ff710) free
+
+- Done -
+Build end time: 17:24:04, Dec.14 2026
+Build total time: 00:00:04
+

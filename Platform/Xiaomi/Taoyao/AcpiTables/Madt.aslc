@@ -1,0 +1,118 @@
+/** @file
+  MADT (Multiple APIC Description Table) for taoyao / SM7325.
+
+  ACPI 6.0 layout: one GICC structure per core plus one GICD structure. The
+  redistributor frame is carried inside each GICC entry (GICRBaseAddress), which
+  is how a GICv3-only system describes it; a separate GICR structure is only
+  required when a GICC entry does not own a redistributor, which is not the case
+  here - the device tree gives one contiguous redistributor region,
+  #redistributor-regions = <1>, stride 0x20000, and one frame per core.
+
+  Every address and interrupt number below is defined in Include/Platform.h,
+  which cites the on-device evidence for it.
+
+  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+**/
+
+#include <IndustryStandard/Acpi60.h>
+#include <Platform.h>
+
+//
+// MADT flags: there is no legacy 8259 pair and no PC-AT compatible interrupt
+// model on this SoC, so both bits stay clear.
+//
+#define TAOYAO_MADT_FLAGS  0
+
+//
+// A GICC entry for one core. PhysicalBaseAddress / GICV / GICH must be zero for
+// GICv3: the CPU interface is reached through system registers, only the
+// redistributor is memory mapped.
+//
+#define TAOYAO_GICC(n)                                                      \
+  {                                                                         \
+    EFI_ACPI_6_0_GIC,                                                       \
+    sizeof (EFI_ACPI_6_0_GIC_STRUCTURE),                                    \
+    0,                                          /* Reserved */              \
+    (n),                                        /* CPUInterfaceNumber */    \
+    (n),                                        /* AcpiProcessorUid */      \
+    EFI_ACPI_6_0_GIC_ENABLED,                                               \
+    0,                                          /* ParkingProtocolVer */    \
+    0,                                          /* PerfInterruptGsiv */     \
+    0,                                          /* ParkedAddress */         \
+    0,                                          /* PhysicalBaseAddress */   \
+    0,                                          /* GICV */                  \
+    0,                                          /* GICH */                  \
+    0,                                          /* VGICMaintenanceInt */    \
+    TAOYAO_GICR_BASE + (n) * TAOYAO_GICR_STRIDE,                            \
+    TAOYAO_CPU_MPIDR (n),                                                   \
+    0,                                          /* PowerEfficiencyClass */  \
+    { 0, 0, 0 }                                 /* Reserved2 */             \
+  }
+
+#pragma pack (1)
+
+typedef struct {
+  EFI_ACPI_6_0_MULTIPLE_APIC_DESCRIPTION_TABLE_HEADER    Header;
+  EFI_ACPI_6_0_GIC_STRUCTURE                             Gicc[TAOYAO_CPU_COUNT];
+  EFI_ACPI_6_0_GIC_DISTRIBUTOR_STRUCTURE                 Gicd;
+} TAOYAO_MADT_TABLE;
+
+#pragma pack ()
+
+//
+// GenFw links this module with --entry ReferenceAcpiTable and then extracts the
+// allocated data as a raw ACPI blob. On AArch64, GenFw refuses to relocate a
+// reference that crosses from one PE section to another (see the two
+// "identical ELF and PE/COFF section offsets" checks in
+// BaseTools/Source/C/GenFw/Elf64Convert.c), so the entry symbol is declared as
+// an alias of the table instead of a function returning its address. The module
+// then contains no relocation at all and GenFw only has to copy the data.
+//
+TAOYAO_MADT_TABLE  Madt =
+{
+  {
+    EFI_ACPI_6_0_MULTIPLE_APIC_DESCRIPTION_TABLE_SIGNATURE,
+    sizeof (TAOYAO_MADT_TABLE),
+    EFI_ACPI_6_0_MULTIPLE_APIC_DESCRIPTION_TABLE_REVISION,
+    0,                                     // Checksum: recomputed on install
+    { TAOYAO_ACPI_OEM_ID },                // 6-byte OEM ID
+    TAOYAO_ACPI_OEM_TABLE_ID,
+    TAOYAO_ACPI_OEM_REVISION,
+    TAOYAO_ACPI_CREATOR_ID,
+    TAOYAO_ACPI_CREATOR_REVISION,
+    0,                                     // LocalApicAddress: unused on ARM
+    TAOYAO_MADT_FLAGS
+  },
+  //
+  // GICC x8. MPIDR comes from the device tree: cpu@0 -> 0x000 ... cpu@700 -> 0x700.
+  //
+  {
+    TAOYAO_GICC (0),
+    TAOYAO_GICC (1),
+    TAOYAO_GICC (2),
+    TAOYAO_GICC (3),
+    TAOYAO_GICC (4),
+    TAOYAO_GICC (5),
+    TAOYAO_GICC (6),
+    TAOYAO_GICC (7)
+  },
+  //
+  // GICD: the distributor is GICv3, so SystemVectorBase must be 0.
+  //
+  {
+    EFI_ACPI_6_0_GICD,
+    sizeof (EFI_ACPI_6_0_GIC_DISTRIBUTOR_STRUCTURE),
+    0,                                     // Reserved1
+    0,                                     // GicId
+    TAOYAO_GICD_BASE,
+    0,                                     // SystemVectorBase
+    EFI_ACPI_6_0_GIC_V3,
+    { 0, 0, 0 }                            // Reserved2
+  }
+};
+
+//
+// The entry symbol GenFw links with (--entry ReferenceAcpiTable) is an alias of
+// the table itself, so the module needs no relocation.
+//
+extern TAOYAO_MADT_TABLE  ReferenceAcpiTable __attribute__ ((alias ("Madt")));

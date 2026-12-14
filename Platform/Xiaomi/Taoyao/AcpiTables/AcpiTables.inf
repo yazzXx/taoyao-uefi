@@ -1,0 +1,33 @@
+## @file
+#  ACPI tables for Xiaomi 12 Lite (taoyao / SM7325).
+#
+#  Static tables compiled into raw ACPI blobs. MADT/GTDT/FADT are plain C
+#  structures (.aslc) because they are not AML; DSDT is real ASL compiled by
+#  iasl. All addresses and interrupt numbers come from Include/Platform.h,
+#  which in turn cites the vendor uefiplat.cfg and the device tree.
+#
+#  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+##
+[Defines]
+  INF_VERSION                    = 1.29
+  BASE_NAME                      = TaoyaoAcpiTables
+  FILE_GUID                      = 3718f334-80ae-4839-94b2-67dc4bcef996
+  MODULE_TYPE                    = USER_DEFINED
+  VERSION_STRING                 = 0.1
+
+#
+# The following information is for reference only and not required by the build
+# tools.
+#
+#  VALID_ARCHITECTURES           = AARCH64
+#
+
+[Sources]
+  Dsdt.asl
+  Facp.aslc
+  Gtdt.aslc
+  Madt.aslc
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Platform/Xiaomi/Taoyao/TaoyaoPkg.dec
