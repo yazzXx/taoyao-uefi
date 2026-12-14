@@ -1,0 +1,66 @@
+﻿# =============================================================================
+# Nothing in this file is redistributed. Everything listed here is either
+# vendor firmware (Xiaomi / Qualcomm), decompiled vendor code, or regenerable
+# build output. Regenerate locally with Scripts/*.sh and Tools/*.py.
+# =============================================================================
+
+# --- vendor firmware images pulled read-only from the handset ---------------
+#     (the README explaining why they are absent IS committed)
+ReverseEngineering/Firmware/*
+!ReverseEngineering/Firmware/README.md
+
+# --- FV / PE32 / raw sections carved out of those images --------------------
+ReverseEngineering/Extracted/
+
+# --- REA evidence bundles (contain decompiled vendor code) ------------------
+ReverseEngineering/REA/*.json
+
+# --- Ghidra projects --------------------------------------------------------
+ReverseEngineering/Ghidra/**/*.gpr
+ReverseEngineering/Ghidra/**/*.rep/
+ReverseEngineering/Ghidra/**/*.lock
+
+# --- device tree blob (vendor binary; regenerate with dtc) ------------------
+ReverseEngineering/DeviceDump/*.dtb
+
+# --- parser output, regenerable from the images above -----------------------
+#     (the human-readable .txt inventories ARE committed)
+ReverseEngineering/Reports/*.json
+
+# =============================================================================
+# EDK2 tree and build products
+# =============================================================================
+edk2/
+Build/
+Conf/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.lib
+*.pdb
+*.efi
+*.efi.signed
+*.fd
+*.fv
+*.bin
+*.rom
+*.map
+*.dsc.inc.local
+
+# =============================================================================
+# Tooling / editor noise
+# =============================================================================
+__pycache__/
+*.py[co]
+.venv/
+Scripts/*.local.ps1
+.vscode/
+.idea/
+*.swp
+*.bak
+*~
+Thumbs.db
+desktop.ini
+.DS_Store

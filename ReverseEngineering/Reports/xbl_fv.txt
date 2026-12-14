@@ -1,0 +1,147 @@
+﻿== xbl_a.img  FV=3  FFS=138  sections=342
+
+FV @0x00000000 FFSv2 len=0x347000 files=57 prefix=FIRMWARE_VOLUME_IMAGE_9e21fd93_45000//
+  FFS_PAD                ffffffff-ffff-ffff-ffff-ffffffffffff  size=0x2c     
+  FREEFORM               fc510ee7-ffdc-11d4-bd41-0080c73c8881  size=0x56c    
+  DXE_CORE               d6a2cb7f-6a18-4e2f-b43b-9920a733700a  size=0x30030    UI=DxeCore
+  DRIVER                 90a49afd-422f-08ae-9611-e788d3804845  size=0x12036    UI=EnvDxe
+  DRIVER                 d93ce3d8-a7eb-4730-8c8e-cc466a9ecc3c  size=0xa03a     UI=RscRtDxe
+  DRIVER                 6c2004ef-4e0e-4be4-b14c-340eb4aa5891  size=0x8056     UI=SCHandlerRtDxe
+  DRIVER                 b8d9777e-d72a-451f-9bdb-bafb52a68415  size=0xd03c     UI=ArmCpuDxe
+  DRIVER                 b601f8c4-43b7-4784-95b1-f4226cb40cee  size=0x803e     UI=RuntimeDxe
+  DRIVER                 f80697e9-7fd6-4665-8646-88e33ef71dfc  size=0xd048     UI=SecurityStubDxe
+  DRIVER                 a25f5839-4d55-428f-8f0b-5ce1d565f53e  size=0xf048     UI=VerifiedBootDxe
+  DRIVER                 8430c46d-ab1c-4f82-896b-33e156931fb3  size=0x9046     UI=ShmBridgeDxeLA
+  DRIVER                 068aae46-bdc6-4073-85d5-31c5eef19a15  size=0xa03e     UI=MiTokenDxe
+  DRIVER                 4b4973ee-401b-4f36-a6a9-533dfccdfc33  size=0xf032     UI=ScmDxeLA
+  DRIVER                 cf6dfc66-14ab-4e13-84db-9c02912d1404  size=0xf030     UI=TzDxeLA
+  DRIVER                 f099d67f-71ae-4c36-b2a3-dceb0eb2b7d8  size=0x7054     UI=WatchdogTimer
+  DRIVER                 42857f0a-13f2-4b21-8a23-53d3f714b840  size=0x805c     UI=CapsuleRuntimeDxe
+  DRIVER                 2b0ecdce-01ae-446e-9ffd-c4217de0340f  size=0xe040     UI=VariableDxe
+  DRIVER                 37795ba0-e1cf-4ed5-bd8b-16df6bcb1e1a  size=0x805a     UI=EmbeddedMonotonicCounter
+  DRIVER                 3ae17db7-3cc5-4b89-9304-9549211057ef  size=0x9058     UI=ResetRuntimeDxe
+  DRIVER                 b336f62d-4135-4a55-ae4e-4971bbf0885d  size=0x8044     UI=RealTimeClock
+  DRIVER                 4c6e0267-c77d-410d-8100-1495911a989d  size=0x7042     UI=MetronomeDxe
+  DRIVER                 348c4d62-bfbd-4882-9ece-c80bb1c4783b  size=0x22040    UI=HiiDatabase
+  DRIVER                 ed15ffd5-bc96-4107-9118-95366600188e  size=0x906c     UI=FontDxe
+  DRIVER                 040e1e61-0afb-411b-9ec9-00f3fc59cc13  size=0x8040     UI=QcomWDogDxe
+  DRIVER                 de371f7c-dec4-4d21-adf1-593abcc15882  size=0x904c     UI=ArmGicDxe
+  DRIVER                 49ea041e-6752-42ca-b0b1-7344fe2546b7  size=0x8050     UI=ArmTimerDxe
+  DRIVER                 10e193df-9966-44e7-b17c-59dd831e20fc  size=0xb05a     UI=ChipInfo
+  DRIVER                 b105211b-bbbd-4add-a3b0-d1cf4a52154c  size=0x8064     UI=PlatformInfoDxeDriver
+  DRIVER                 0a8d6360-7ef3-11ea-b20f-b3a524584400  size=0x8062     UI=ProjectInfoDxeDriver
+  DRIVER                 8e9bd160-b184-11df-94e2-0800200c9a66  size=0x5c046    UI=DALSys
+  DRIVER                 9a00771f-36d4-4dd5-8916-c48ed9b16b86  size=0xd10e     UI=HALIOMMU
+  DRIVER                 af9763a2-033b-4109-8e17-56a98d380c92  size=0x8054     UI=HWIODxeDriver
+  DRIVER                 9b680fce-ad6b-4f3a-b60b-f59899003443  size=0x13044    UI=DevicePathDxe
+  DRIVER                 6b38f7b4-ad98-40e9-9093-aca2b5a253c4  size=0xb034     UI=DiskIoDxe
+  DRIVER                 1fa1f39e-feff-4aae-bd7b-38a070a3b609  size=0xd03a     UI=PartitionDxe
+  DRIVER                 961578fe-b6b7-44c3-af35-6bc705cd2b1f  size=0x10028    UI=Fat
+  DRIVER                 cd3bafb6-50fb-4fe8-8e4e-ab74d2c1a600  size=0x8036     UI=EnglishDxe
+  DRIVER                 907125c0-a5f1-11e3-a3fe-a3198b49350c  size=0xb046     UI=FvSimpleFileSystem
+  DRIVER                 4db5dea6-5302-4d1a-8a82-677a683b0d29  size=0x2e05a    UI=ClockDxe
+  DRIVER                 f10f76db-42c1-533f-34a8-69be24653110  size=0x1c058    UI=SdccDxe
+  DRIVER                 04de8591-d2b3-4077-bbbe-b12070094eb6  size=0x9074     UI=I2C
+  DRIVER                 2a7b4bef-80cd-49e1-b473-374ba4d673fc  size=0xa032     UI=SPMI
+  DRIVER                 8681cc5a-0df6-441e-b4b8-e915c538f067  size=0x9048     UI=DALTLMM
+  DRIVER                 5776232e-082d-4b75-9a0e-fe1d13f7a5d9  size=0x25058    UI=PmicDxe
+  DRIVER                 0d35cd8e-97ea-4f9a-96af-0f0d89f76567  size=0x20046    UI=UFSDxe
+  DRIVER                 aba01ff8-2ccb-4e12-8b2e-cd3f4a742993  size=0x803a     UI=CmdDbDxe
+  DRIVER                 0401b830-bff9-44a2-a5f6-95734a33c017  size=0x8040     UI=PwrUtilsDxe
+  DRIVER                 cb29f4d1-7f37-4692-a416-93e82e219766  size=0x10048    UI=RpmhDxe
+  DRIVER                 cb29f4d1-7f37-4692-a416-93e82e219711  size=0x12036    UI=NpaDxe
+  DRIVER                 e43128a8-8692-42b6-8afa-676158578d18  size=0x13038    UI=ULogDxe
+  DRIVER                 8bd3b475-401a-4b0b-9315-edee61a1eae5  size=0xc056     UI=VcsDxe
+  DRIVER                 5824f9de-17d2-4b1f-a5fe-5eb77fa53093  size=0xd056     UI=ICBDxe
+  DRIVER                 f541d663-4a48-40aa-aabf-ff158ccae34c  size=0xa038     UI=SmemDxe
+  DRIVER                 5a50aa81-c3ae-4608-a0e3-41a2e69baf94  size=0x1e038    UI=QcomBds
+  FREEFORM               a91d838e-a5fa-4138-825d-455e2303079e  size=0xbbc      UI=BDS_Menu.cfg
+  FREEFORM               a1e235de-e825-4591-9623-c43175811826  size=0x13e7     UI=SecParti.cfg
+  FREEFORM               21e9bdd9-6c3f-4f10-84a5-bbec322741f1  size=0x100b     UI=uefipil.cfg
+
+FV @0x00000000 FFSv2 len=0x2cc000 files=76 prefix=FIRMWARE_VOLUME_IMAGE_d14c51ed_1616a0//
+  FFS_PAD                ffffffff-ffff-ffff-ffff-ffffffffffff  size=0x2c     
+  FREEFORM               fc510ee7-ffdc-11d4-bd41-0080c73c8881  size=0x56c    
+  DRIVER                 857a8741-0eec-43bd-9482-27d14ed47d72  size=0x8054     UI=SimpleTextInOutSerial
+  DRIVER                 79e4a61c-ed73-4312-94fe-e3e7563362a9  size=0x803a     UI=PrintDxe
+  DRIVER                 51ccf399-4fdf-4e55-a45b-e123f84d456a  size=0xa03e     UI=ConPlatformDxe
+  DRIVER                 408edcec-cf6d-477c-a5a8-b4844e3de281  size=0xe03e     UI=ConSplitterDxe
+  DRIVER                 cccb0c28-4b24-11d5-9a5a-0090273fc14d  size=0xc046     UI=GraphicsConsoleDxe
+  DRIVER                 1b52138d-3fa3-4e50-b958-20887353f809  size=0x10046    UI=CPRDxe
+  DRIVER                 569ea0de-b557-4043-84cf-01103fe516e5  size=0x1310a    UI=GpiDxe
+  DRIVER                 7a32bd23-f735-4f57-aa1a-447d2fe3be0d  size=0xa074     UI=SPI
+  DRIVER                 1c04f529-0612-4319-9315-b2e75c16810a  size=0x8044     UI=FeatureEnablerDxe
+  DRIVER                 4138022f-06c7-4f79-9c94-7e33b511a4e7  size=0x5a102    UI=DisplayDxe
+  DRIVER                 2a0ecdce-01ae-446e-9ffd-c4217de0340f  size=0x9044     UI=MinidumpTADxe
+  DRIVER                 5bd181db-0487-4f1a-ae73-820e165611b3  size=0xa082     UI=ButtonsDxe
+  DRIVER                 2e3042f3-2bb9-463f-8866-56d75b7c4ab0  size=0x8042     UI=ChargerExDxe
+  DRIVER                 42031f68-1f0b-429b-93f1-0eb0cf89ddbf  size=0xa048     UI=IPCCDxe
+  DRIVER                 7942a7eb-b7d5-4e2e-b908-831e4de55b58  size=0xe04a     UI=GlinkDxe
+  DRIVER                 6d4a9cf7-cc0c-42b0-aa89-f6a6a8d99273  size=0xb042     UI=PmicGlinkDxe
+  DRIVER                 4bce7f36-428e-4393-99e3-7e0844404dba  size=0x1f04a    UI=QcomChargerDxeLA
+  DRIVER                 11faed4c-b21f-4d88-8e48-c4c28a1e50df  size=0xa044     UI=UsbPwrCtrlDxe
+  DRIVER                 f09ad92e-485c-9cdb-3e05-3385c38f94cc  size=0x804a     UI=TsensDxe
+  DRIVER                 f09ad92e-4e91-490f-ab89-e66939b840b2  size=0x803c     UI=LimitsDxe
+  DRIVER                 7db0793a-4402-4be1-906e-d0fabad2707e  size=0xa03e     UI=DDRInfoDxe
+  DRIVER                 94f8a6a7-dc34-4101-88c1-99179cceae83  size=0x1814e    UI=UsbfnDwc3Dxe
+  DRIVER                 beb12bee-f6e1-11e1-9fb8-6c626de4aeb1  size=0xb132     UI=XhciPciEmulation
+  DRIVER                 b7f50e91-a759-412c-ade4-dcd03e7f7c28  size=0x17030    UI=XhciDxe
+  DRIVER                 240612b7-a063-11d4-9a3a-0090273fc14d  size=0x12034    UI=UsbBusDxe
+  DRIVER                 2d2e62cf-9ecf-43b7-8219-94e7fc713dfe  size=0xd032     UI=UsbKbDxe
+  DRIVER                 9fb4b4a7-42c0-4bcd-8540-9bcc6711f83e  size=0xc044     UI=UsbMassStorageDxe
+  DRIVER                 5af77f10-90df-4e7e-8325-a17ec09d5443  size=0xd03c     UI=UsbMsdDxe
+  DRIVER                 3299a266-15f0-4346-8318-716336736d3e  size=0xd052     UI=UsbDeviceDxe
+  DRIVER                 cd823a4d-7dec-4531-ae5d-4134fa4127b8  size=0x14086    UI=UsbConfigDxe
+  DRIVER                 0a134f0e-075e-40b3-9c63-3b3906804663  size=0x804e     UI=UsbInitDxe
+  DRIVER                 5f0937cd-73f9-445e-b320-bb6fd5d3cbde  size=0x2302c    UI=UCDxe
+  DRIVER                 b0d3689e-11f8-43c6-8ece-023a29cec35b  size=0x802e     UI=RngDxe
+  DRIVER                 1d317734-4083-47c6-83ea-e3a42f2a6bff  size=0x1c046    UI=PILDxe
+  DRIVER                 8cf9c920-d5e6-4dac-bef9-6e6a4eec7add  size=0xa060     UI=PILProxyDxe
+  DRIVER                 32c71e68-83a8-46ed-aed1-094e71b12057  size=0xa034     UI=SecRSADxe
+  DRIVER                 c2f9a4f5-f7b4-43e7-ba99-5ea804cc103a  size=0xa038     UI=ASN1X509Dxe
+  DRIVER                 e2534a24-1d9a-4a54-aaec-be8836d0f45d  size=0x12034    UI=FvDxe
+  DRIVER                 4a568b8a-4d9d-4984-9c75-cee33698e451  size=0x903c     UI=ParserDxe
+  DRIVER                 84cc57f6-38be-4acf-9752-73d1e23f793f  size=0x7044     UI=SerialPortDxe
+  APPLICATION            eee9c2b1-16ca-4f34-87ea-2e6d1e160cc4  size=0x16040    UI=QcomChargerApp
+  FREEFORM               a91d838e-a5fa-4138-825d-455e23030794  size=0x2466     UI=logo1.bmp
+  FREEFORM               8cae2c55-fc5a-410b-812b-8ca22f572f36  size=0xf11      UI=Panel_truly_wqxga_dsc_cmd.xml
+  FREEFORM               13ac9dc9-0092-4374-ae1a-06ff35950fd0  size=0x1194     UI=Panel_truly_wqxga_dsc_vid.xml
+  FREEFORM               fc6315f9-f8fe-4222-a1e3-226df55d7592  size=0xe1f      UI=Panel_truly_wqxga_dual_cmd.xml
+  FREEFORM               95e7b040-26a2-4511-9abb-1d95d6da7082  size=0x1015     UI=Panel_truly_wqxga_dual_vid.xml
+  FREEFORM               8bc595b7-391a-4a9a-8256-5b9983b30392  size=0xb1d      UI=Panel_sharp_4k_dsc_cmd.xml
+  FREEFORM               19b58acd-b1f8-4078-b9a5-a33584b680e2  size=0xaca      UI=Panel_sharp_4k_dsc_vid.xml
+  FREEFORM               9601eeee-a8a3-4830-9c1b-eeb7440f566c  size=0x15d0     UI=Panel_K9D_36_02_0a_amoled_dsc_cmd.xml
+  FREEFORM               dd66fe9b-ce71-40b7-ac3a-f3f950abaf5f  size=0x103f     UI=Panel_K9D_42_0d_0b_amoled_dsc_cmd.xml
+  FREEFORM               1d790c01-dc9f-4c53-abc3-4c9de4ac4b9d  size=0x15bb     UI=Panel_K9B_42_02_0a_amoled_dsc_cmd.xml
+  FREEFORM               246c6105-bf46-4953-821a-c4c873781780  size=0x1613     UI=Panel_K9E_42_02_0a_amoled_dsc_cmd.xml
+  FREEFORM               2e058e2e-1c30-415a-8a49-bbe517de73a3  size=0x1605     UI=Panel_K9E_35_02_0b_amoled_dsc_cmd.xml
+  FREEFORM               7372316c-c2e9-414f-b7fa-1884abb80830  size=0xd22      UI=Panel_L9_42_02_0a_amoled_dsc_cmd.xml
+  FREEFORM               8397bac4-fe69-11ec-9f40-23333aa31bf8  size=0x13f6     UI=Panel_M20_36_02_0a_amoled_dsc_vid.xml
+  FREEFORM               6546055d-ad36-48a9-9f8d-b3ca2e895d4a  size=0x1524     UI=Panel_M20_42_0d_0b_amoled_dsc_vid.xml
+  FREEFORM               76d0c92f-ff79-4800-919e-b6ce7695f269  size=0xfd6      UI=Panel_L9_36_02_0b_amoled_dsc_cmd.xml
+  FREEFORM               62ad1e9f-7964-42f1-bf31-01ad9a71eb53  size=0x79c      UI=Panel_primary_sim_vdo.xml
+  FREEFORM               0ae323d6-2ebe-11e8-8349-9ba636a0d80c  size=0x8f1      UI=Panel_sharp_1080p_cmd.xml
+  FREEFORM               87273b42-311d-11e8-9324-dfb2dadfc3d1  size=0xdec      UI=Panel_truly_1080p_cmd.xml
+  FREEFORM               bafd3200-311d-11e8-8651-0fb3cacf38fb  size=0xfc2      UI=Panel_truly_1080p_vid.xml
+  FREEFORM               88ca5abf-d0ac-4093-a68c-0cfae1ef9635  size=0xc77      UI=Panel_boe_amoled_wqhd_dsc_cmd.xml
+  FREEFORM               6523a5c9-91cb-45c0-a2dc-25997cf23369  size=0xbe7      UI=Panel_boe_amoled_wqhd_dsc_vid.xml
+  FREEFORM               d7170685-5965-4b44-9305-37cdb199b9be  size=0xc2f      UI=Panel_boe_amoled_fhd_dsc_cmd.xml
+  FREEFORM               8f276ee4-e75e-4c3b-8bcc-c37771e26478  size=0x11e0     UI=Panel_nt36860_wqhd_dsc_cmd.xml
+  FREEFORM               6f2d4884-d8a0-11e9-af7a-d77b1fe990ec  size=0x11cb     UI=Panel_nt36860_wqhd_dsc_vid.xml
+  FREEFORM               d7170685-5965-4b44-9305-37cdb199b9bf  size=0x16b7     UI=Panel_nt36672e_fhd_plus_60hz_vid.xml
+  FREEFORM               8f276ee4-e75e-4c3b-8bcc-c37771e26479  size=0x171b     UI=Panel_nt36672e_fhd_plus_120hz_vid.xml
+  FREEFORM               6f2d4884-d8a0-11e9-af7a-d77b1fe990ed  size=0x19e9     UI=Panel_nt36672e_fhd_plus_144hz_vid.xml
+  FREEFORM               9874b60a-6b80-4d76-8eeb-7862c780ec03  size=0xefa      UI=Panel_r66451_144hz_fhd_plus_dsc_cmd_cphy.xml
+  FREEFORM               0256ceaf-99cf-49f4-a9c8-d9f1755a5e6c  size=0xf96      UI=Panel_r66451_120hz_fhd_plus_dsc_cmd_cphy.xml
+  FREEFORM               45fe4b7c-150c-45da-a021-4beb2048ec6f  size=0x5a53     UI=QcomChargerCfg.cfg
+  FREEFORM               f780c779-dd7c-47cd-bd1a-5eb414c51704  size=0x717d     UI=BATTERY.PROVISION
+  APPLICATION            3cef354a-3b7a-4519-ad70-72a134698311  size=0x21028    UI=Ebl
+
+FV @0x00098000 FFSv2 len=0x272000 files=5 prefix=
+  FFS_PAD                ffffffff-ffff-ffff-ffff-ffffffffffff  size=0xfa0    
+  SECURITY_CORE          8af09f13-44c5-96ec-1437-dd899cb5ee5d  size=0x42018  
+  FREEFORM               dde58710-41cd-4306-dbfb-3fa90bb1d2dd  size=0x1ffa     UI=uefiplat.cfg
+  FIRMWARE_VOLUME_IMAGE  9e21fd93-9c72-4c15-8c4b-e77f1db2d792  size=0x11c69f 
+  FIRMWARE_VOLUME_IMAGE  d14c51ed-4f4d-2f2d-eae4-77914692d046  size=0xfe12c  
+extracted objects: 0
+json -> <home>\Documents\Default Project\taoyao-uefi\ReverseEngineering\Reports\xbl_fv.json

@@ -1,0 +1,452 @@
+## /proc/partitions
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   7        0      92372 loop0
+   7        8      40328 loop1
+   7       16     111964 loop2
+   7       24      11572 loop3
+   7       32        836 loop4
+   7       40      50996 loop5
+   7       48       8520 loop6
+   7       56        268 loop7
+   7       64      44740 loop8
+   7       72       3708 loop9
+   7       80      41180 loop10
+   7       88       5496 loop11
+   7       96        836 loop12
+   7      104      40328 loop13
+   7      112       3352 loop14
+   7      120       1296 loop15
+ 254        0    8388608 zram0
+   8        0  247431168 sda
+   8        1          8 sda1
+   8        2         32 sda2
+   8        3         32 sda3
+   8        4         32 sda4
+   8        5        128 sda5
+   8        6        256 sda6
+   8        7        512 sda7
+   8        8      65536 sda8
+   8        9      65536 sda9
+   8       10       2048 sda10
+   8       11       4096 sda11
+   8       12       8192 sda12
+   8       13        512 sda13
+   8       14        512 sda14
+   8       15       8192 sda15
+ 259        0       8192 sda16
+ 259        1      16384 sda17
+ 259        2      16384 sda18
+ 259        3    2097152 sda19
+ 259        4    8912896 sda20
+ 259        5        128 sda21
+ 259        6        128 sda22
+ 259        7      32512 sda23
+ 259        8      16384 sda24
+ 259        9      16384 sda25
+ 259       10      32768 sda26
+ 259       11      32768 sda27
+ 259       12      32768 sda28
+ 259       13      65536 sda29
+ 259       14      98304 sda30
+ 259       15     204800 sda31
+ 259       16     131072 sda32
+ 259       17     409600 sda33
+ 259       18      20480 sda34
+ 259       19  235130860 sda35
+   8       16      16384 sdb
+   8       17       8192 sdb1
+   8       18        512 sdb2
+   8       32      16384 sdc
+   8       33       8192 sdc1
+   8       34        512 sdc2
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       64    2351104 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     458752 sde4
+   8       69       2048 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       2048 sde8
+   8       73      65536 sde9
+   8       74       1024 sde10
+   8       75     196608 sde11
+   8       76        256 sde12
+   8       77        128 sde13
+   8       78        128 sde14
+   8       79      24576 sde15
+ 259       20       2048 sde16
+ 259       21      49152 sde17
+ 259       22        128 sde18
+ 259       23         32 sde19
+ 259       24       1024 sde20
+ 259       25        128 sde21
+ 259       26      98304 sde22
+ 259       27      30720 sde23
+ 259       28        256 sde24
+ 259       29        512 sde25
+ 259       30       4096 sde26
+ 259       31       8192 sde27
+ 259       32     458752 sde28
+ 259       33       2048 sde29
+ 259       34       4096 sde30
+ 259       35      32768 sde31
+ 259       36       2048 sde32
+ 259       37      65536 sde33
+ 259       38       1024 sde34
+ 259       39     196608 sde35
+ 259       40        256 sde36
+ 259       41        128 sde37
+ 259       42        128 sde38
+ 259       43      24576 sde39
+ 259       44       2048 sde40
+ 259       45      49152 sde41
+ 259       46        128 sde42
+ 259       47         32 sde43
+ 259       48       1024 sde44
+ 259       49        128 sde45
+ 259       50      98304 sde46
+ 259       51        256 sde47
+ 259       52       1024 sde48
+ 259       53        256 sde49
+ 259       54      33424 sde50
+ 259       55         32 sde51
+ 259       56         32 sde52
+ 259       57       1024 sde53
+ 259       58       8192 sde54
+ 259       59      40960 sde55
+ 259       60      65536 sde56
+ 259       61        128 sde57
+ 259       62        512 sde58
+ 259       63         32 sde59
+ 259       64        512 sde60
+ 259       65       1024 sde61
+ 259       66      33424 sde62
+ 259       67      20480 sde63
+ 259       68        128 sde64
+ 259       69        128 sde65
+ 259       70        512 sde66
+ 259       71      16384 sde67
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       8192 sdf2
+   8       83       8192 sdf3
+   8       84       8192 sdf4
+   8       85       1024 sdf5
+ 253        0    1001992 dm-0
+ 253        1    1523708 dm-1
+ 253        2    4167624 dm-2
+ 253        3     780436 dm-3
+ 253        4     120232 dm-4
+ 253        5       6904 dm-5
+   7      128      92372 loop16
+   7      136      11572 loop17
+   7      144        824 loop18
+   7      152      27624 loop19
+   7      160      11252 loop20
+   7      168     111964 loop21
+   7      176       1872 loop22
+   7      184       6040 loop23
+   7      192        348 loop24
+   7      200      19220 loop25
+   7      208       7384 loop26
+   7      216      43740 loop27
+   7      224        880 loop28
+   7      232       1628 loop29
+   7      240      15864 loop30
+   7      248      10172 loop31
+   7      256      43540 loop32
+   7      264      18152 loop33
+   7      272       6272 loop34
+   7      280      38172 loop35
+   7      288      14336 loop36
+   7      296        268 loop37
+   7      304       7228 loop38
+   7      312       4716 loop39
+   7      320       9400 loop40
+   7      328       7676 loop41
+ 253        6       9312 dm-6
+ 253        9        256 dm-9
+ 253       12       4664 dm-12
+ 253       13      14212 dm-13
+ 253       15       7160 dm-15
+ 253       17       7604 dm-17
+ 253       18       1600 dm-18
+ 253       19      10080 dm-19
+ 253       20      43188 dm-20
+ 253       21      37864 dm-21
+ 253       22        860 dm-22
+ 253       24      15728 dm-24
+ 253       27       7312 dm-27
+ 253       28       6208 dm-28
+ 253       29      17996 dm-29
+ 253       30      19056 dm-30
+ 253       32      43388 dm-32
+ 253       35       5980 dm-35
+ 253       36       1844 dm-36
+ 253       39        336 dm-39
+ 253       40      11152 dm-40
+ 253       41      27396 dm-41
+ 253       43  235130860 dm-43
+
+## by-name symlink table
+total 0
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 ALIGN_TO_128K_1 -> /dev/block/sdd1
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 ALIGN_TO_128K_2 -> /dev/block/sdf1
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 abl_a -> /dev/block/sde8
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 abl_b -> /dev/block/sde32
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 aop_a -> /dev/block/sde1
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 aop_b -> /dev/block/sde25
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 apdp -> /dev/block/sde49
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 bk01 -> /dev/block/sda4
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bk010 -> /dev/block/sda23
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 bk02 -> /dev/block/sda5
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 bk03 -> /dev/block/sda6
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 bk04 -> /dev/block/sda7
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bk06 -> /dev/block/sda12
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bk07 -> /dev/block/sda15
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bk08 -> /dev/block/sda25
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bk09 -> /dev/block/sda27
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 bluetooth_a -> /dev/block/sde5
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 bluetooth_b -> /dev/block/sde29
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 boot_a -> /dev/block/sde11
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 boot_b -> /dev/block/sde35
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 catecontentfv -> /dev/block/sde61
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 catefv -> /dev/block/sde60
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 cdt -> /dev/block/sdd2
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 connsec -> /dev/block/sde64
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 countrycode -> /dev/block/sda10
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 cpucp_a -> /dev/block/sde20
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 cpucp_b -> /dev/block/sde44
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 cust -> /dev/block/sda19
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 dbg -> /dev/block/sda3
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 ddr -> /dev/block/sdd3
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 devcfg_a -> /dev/block/sde12
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 devcfg_b -> /dev/block/sde36
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 devinfo -> /dev/block/sda18
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 dip -> /dev/block/sde48
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 dsp_a -> /dev/block/sde9
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 dsp_b -> /dev/block/sde33
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 dtbo_a -> /dev/block/sde15
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 dtbo_b -> /dev/block/sde39
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 featenabler_a -> /dev/block/sde21
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 featenabler_b -> /dev/block/sde45
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 ffu -> /dev/block/sda16
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 frp -> /dev/block/sda14
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 fsc -> /dev/block/sdf5
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 fsg -> /dev/block/sdf4
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 gsort -> /dev/block/sde67
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 hyp_a -> /dev/block/sde3
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 hyp_b -> /dev/block/sde27
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 imagefv_a -> /dev/block/sde17
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 imagefv_b -> /dev/block/sde41
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 keymaster_a -> /dev/block/sde10
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 keymaster_b -> /dev/block/sde34
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 keystore -> /dev/block/sda13
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 limits -> /dev/block/sde51
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 limits-cdsp -> /dev/block/sde52
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 logdump -> /dev/block/sde56
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 logfs -> /dev/block/sde54
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 mdcompress -> /dev/block/sde63
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 mdtp_a -> /dev/block/sde7
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 mdtp_b -> /dev/block/sde31
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 mdtpsecapp_a -> /dev/block/sde6
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 mdtpsecapp_b -> /dev/block/sde30
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 metadata -> /dev/block/sda24
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 minidump -> /dev/block/sda30
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 misc -> /dev/block/sda11
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 modem_a -> /dev/block/sde4
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 modem_b -> /dev/block/sde28
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 modemst1 -> /dev/block/sdf2
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 modemst2 -> /dev/block/sdf3
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 mtdblk -> /dev/block/sda28
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 multiimgoem_a -> /dev/block/sde19
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 multiimgoem_b -> /dev/block/sde43
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 oops -> /dev/block/sda17
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 opconfig -> /dev/block/sda34
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 opcust -> /dev/block/sda33
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 persist -> /dev/block/sda8
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 persistbak -> /dev/block/sda9
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 qmcs -> /dev/block/sde23
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 quantumsdk -> /dev/block/sde55
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 qupfw_a -> /dev/block/sde13
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 qupfw_b -> /dev/block/sde37
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 qweslicstore_a -> /dev/block/sde24
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 qweslicstore_b -> /dev/block/sde47
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 rawdump -> /dev/block/sda31
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 rescue -> /dev/block/sda32
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 rtice -> /dev/block/sde66
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sda -> /dev/block/sda
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sdb -> /dev/block/sdb
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sdc -> /dev/block/sdc
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sdd -> /dev/block/sdd
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sde -> /dev/block/sde
+lrwxrwxrwx 1 root root 14 1970-02-02 04:00 sdf -> /dev/block/sdf
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 secdata -> /dev/block/sde59
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 shrm_a -> /dev/block/sde18
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 shrm_b -> /dev/block/sde42
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 splash -> /dev/block/sde50
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 ssd -> /dev/block/sda2
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 storsec -> /dev/block/sde57
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 super -> /dev/block/sda20
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 switch -> /dev/block/sda1
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 toolsfv -> /dev/block/sde53
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 tz_a -> /dev/block/sde2
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 tz_b -> /dev/block/sde26
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 tzsc -> /dev/block/sde65
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 uefisecapp_a -> /dev/block/sde16
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 uefisecapp_b -> /dev/block/sde40
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 uefivarstore -> /dev/block/sde58
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 userdata -> /dev/block/sda35
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vbmeta_a -> /dev/block/sde14
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vbmeta_b -> /dev/block/sde38
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vbmeta_system_a -> /dev/block/sda21
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vbmeta_system_b -> /dev/block/sda22
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vendor_boot_a -> /dev/block/sde22
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vendor_boot_b -> /dev/block/sde46
+lrwxrwxrwx 1 root root 16 1970-02-02 04:00 vm-data -> /dev/block/sde62
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 xbl_a -> /dev/block/sdb1
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 xbl_b -> /dev/block/sdc1
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 xbl_config_a -> /dev/block/sdb2
+lrwxrwxrwx 1 root root 15 1970-02-02 04:00 xbl_config_b -> /dev/block/sdc2
+
+## sizes (bytes)
+ALIGN_TO_128K_1          106496
+ALIGN_TO_128K_2          106496
+abl_a                   2097152
+abl_b                   2097152
+aop_a                    524288
+aop_b                    524288
+apdp                     262144
+bk01                      32768
+bk010                  33292288
+bk02                     131072
+bk03                     262144
+bk04                     524288
+bk06                    8388608
+bk07                    8388608
+bk08                   16777216
+bk09                   33554432
+bluetooth_a             2097152
+bluetooth_b             2097152
+boot_a                201326592
+boot_b                201326592
+catecontentfv           1048576
+catefv                   524288
+cdt                      131072
+connsec                  131072
+countrycode             2097152
+cpucp_a                 1048576
+cpucp_b                 1048576
+cust                 2147483648
+dbg                       32768
+ddr                     2097152
+devcfg_a                 262144
+devcfg_b                 262144
+devinfo                16777216
+dip                     1048576
+dsp_a                  67108864
+dsp_b                  67108864
+dtbo_a                 25165824
+dtbo_b                 25165824
+featenabler_a            131072
+featenabler_b            131072
+ffu                     8388608
+frp                      524288
+fsc                     1048576
+fsg                     8388608
+gsort                  16777216
+hyp_a                   8388608
+hyp_b                   8388608
+imagefv_a              50331648
+imagefv_b              50331648
+keymaster_a             1048576
+keymaster_b             1048576
+keystore                 524288
+limits                    32768
+limits-cdsp               32768
+logdump                67108864
+logfs                   8388608
+mdcompress             20971520
+mdtp_a                 33554432
+mdtp_b                 33554432
+mdtpsecapp_a            4194304
+mdtpsecapp_b            4194304
+metadata               16777216
+minidump              100663296
+misc                    4194304
+modem_a               469762048
+modem_b               469762048
+modemst1                8388608
+modemst2                8388608
+mtdblk                 33554432
+multiimgoem_a             32768
+multiimgoem_b             32768
+oops                   16777216
+opconfig               20971520
+opcust                419430400
+persist                67108864
+persistbak             67108864
+qmcs                   31457280
+quantumsdk             41943040
+qupfw_a                  131072
+qupfw_b                  131072
+qweslicstore_a           262144
+qweslicstore_b           262144
+rawdump               209715200
+rescue                134217728
+rtice                    524288
+sda                253369516032
+sdb                    16777216
+sdc                    16777216
+sdd                    33554432
+sde                  2407530496
+sdf                    33554432
+secdata                   32768
+shrm_a                   131072
+shrm_b                   131072
+splash                 34226176
+ssd                       32768
+storsec                  131072
+super                9126805504
+switch                     8192
+toolsfv                 1048576
+tz_a                    4194304
+tz_b                    4194304
+tzsc                     131072
+uefisecapp_a            2097152
+uefisecapp_b            2097152
+uefivarstore             524288
+userdata           240774000640
+vbmeta_a                 131072
+vbmeta_b                 131072
+vbmeta_system_a          131072
+vbmeta_system_b          131072
+vendor_boot_a         100663296
+vendor_boot_b         100663296
+vm-data                34226176
+xbl_a                   8388608
+xbl_b                   8388608
+xbl_config_a             524288
+xbl_config_b             524288

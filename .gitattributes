@@ -1,0 +1,29 @@
+# Normalise text so the repository is usable from Windows, Linux and macOS.
+* text=auto eol=lf
+
+# Shell entry points must keep LF.
+*.sh            text eol=lf
+
+# Windows scripts keep CRLF.
+*.ps1           text eol=crlf
+*.cmd           text eol=crlf
+*.bat           text eol=crlf
+
+# ASL/ASL includes are compiled by iasl; keep LF for reproducibility.
+*.asl           text eol=lf
+*.asi           text eol=lf
+
+# Markdown/Python/JSON are plain text.
+*.md            text eol=lf
+*.py            text eol=lf
+*.json          text eol=lf
+
+# Firmware captures and images are binary (they are git-ignored, but be explicit
+# in case a small sample is ever added).
+*.dtb           binary
+*.img           binary
+*.efi           binary
+*.fv            binary
+*.bin           binary
+*.bmp           binary
+*.gz            binary

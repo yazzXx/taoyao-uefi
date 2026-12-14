@@ -1,0 +1,33 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tools:
+    name: tools + redaction guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax-check the analysis tools
+        run: python -m compileall -q Tools
+
+      - name: Refuse commits that contain device identifiers
+        run: |
+          mapfile -t files < <(git ls-files '*.md' '*.txt' '*.sh' '*.ps1')
+          python Tools/redact.py --check "${files[@]}"
+
+      - name: Confirm no vendor firmware is tracked
+        run: |
+          if git ls-files | grep -Ei '\.(img|efi|dtb|fv)$'; then
+            echo "::error::Vendor binaries must not be committed (see .gitignore)"
+            exit 1
+          fi
+          echo "ok: no firmware images tracked"

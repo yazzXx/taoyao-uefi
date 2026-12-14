@@ -1,0 +1,10 @@
+﻿== abl_a.img  FV=2  FFS=3  sections=5
+
+FV @0x00000000 FFSv2 len=0xe70c0 files=2 prefix=FIRMWARE_VOLUME_IMAGE_9e21fd93_48//
+  FFS_PAD                ffffffff-ffff-ffff-ffff-ffffffffffff  size=0x2c     
+  APPLICATION            f536d559-459f-48fa-8bbc-43b554ecae8d  size=0xe7038    UI=LinuxLoader
+
+FV @0x00003000 FFSv2 len=0x30000 files=1 prefix=
+  FIRMWARE_VOLUME_IMAGE  9e21fd93-9c72-4c15-8c4b-e77f1db2d792  size=0x2778d  
+extracted objects: 0
+json -> <home>\Documents\Default Project\taoyao-uefi\ReverseEngineering\Reports\abl_fv.json

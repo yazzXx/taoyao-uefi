@@ -1,0 +1,188 @@
+## /proc/device-tree/reserved-memory
+--- adsp@86700000
+no-map = 
+phandle = 000000bd
+reg = 00000000867000000000000004000000
+--- adsp_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000000c7
+reusable = 
+size = 0000000000c00000
+--- audio_cma_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000001ba
+reusable = 
+size = 0000000001c00000
+--- camera@86200000
+no-map = 
+phandle = 000002ae
+reg = 00000000862000000000000000500000
+--- cdsp@9c700000
+no-map = 
+phandle = 000000c0
+reg = 000000009c7000000000000001e00000
+--- cdsp_secure_heap@81800000
+no-map = 
+phandle = 000001b6
+reg = 00000000818000000000000001e00000
+--- cmd_db@80860000
+compatible = 71636f6d2c636d642d646200
+no-map = 
+phandle = 000002aa
+reg = 00000000808600000000000000020000
+--- cnss_wlan_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000002b3
+reusable = 
+size = 0000000001400000
+--- cvp@8b200000
+no-map = 
+phandle = 00000033
+reg = 000000008b2000000000000000500000
+--- dfps_data_memory
+label = 646670735f646174615f6d656d6f727900
+phandle = 00000191
+reg = 00000000e33000000000000000100000
+--- fw@80b00000
+no-map = 
+phandle = 000002ad
+reg = 0000000080b000000000000000100000
+--- gpu_micro_code@8b71a000
+no-map = 
+phandle = 000002a2
+reg = 000000008b71a0000000000000002000
+--- hyp@80000000
+no-map = 
+phandle = 000002a8
+reg = 00000000800000000000000000600000
+--- ipa_fw@8b700000
+no-map = 
+phandle = 000002af
+reg = 000000008b7000000000000000010000
+--- ipa_gsi@8b710000
+no-map = 
+phandle = 000000c8
+reg = 000000008b710000000000000000a000
+--- linux,cma
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+linux,cma-default = 
+reusable = 
+size = 0000000002000000
+--- mem_dump_region
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000000c4
+reusable = 
+size = 0000000002c00000
+--- memshare_region
+alignment = 0000000000100000
+alloc-ranges = 000000000000000000000000dfffffff
+compatible = 7368617265642d646d612d706f6f6c00
+no-map = 
+phandle = 00000022
+size = 0000000000800000
+--- mpss@8b800000
+no-map = 
+phandle = 000000b8
+reg = 000000008b800000000000000f600000
+--- neuron_block@0
+no-map = 
+phandle = 000000b4
+reg = 00000000d7f000000000000000080000
+--- neuron_block@1
+no-map = 
+phandle = 000000b5
+reg = 00000000d7f800000000000000080000
+--- non_secure_display_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000001bb
+reusable = 
+size = 0000000006400000
+--- pil_trustedvm_region@d0800000
+no-map = 
+phandle = 000000b3
+reg = 00000000d080000000000000076f7000
+--- qrtr-shmem
+no-map = 
+phandle = 000000b6
+reg = 00000000d7ef70000000000000009000
+--- qseecom_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 0000001a
+reusable = 
+size = 0000000002400000
+--- qseecom_ta_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000001b8
+reusable = 
+size = 0000000002000000
+--- ramoops
+compatible = 72616d6f6f707300
+mem-type = 00000002
+phandle = 000002b2
+pmsg-size = 00200000
+reg = 00000000a90000000000000000200000
+--- removed_region@c0000000
+no-map = 
+phandle = 0000064c
+reg = 00000000c00000000000000006800000
+--- reserved_xbl_uefi@80880000
+no-map = 
+phandle = 000002ab
+reg = 00000000808800000000000000014000
+--- secdata_apss@808ff000
+no-map = 
+phandle = 000002ac
+reg = 00000000808ff0000000000000001000
+--- secure_display_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000001b7
+reusable = 
+size = 0000000008c00000
+--- smem@80900000
+no-map = 
+phandle = 000000a7
+reg = 00000000809000000000000000200000
+--- splash_region
+label = 636f6e745f73706c6173685f726567696f6e00
+phandle = 000002b1
+reg = 00000000e10000000000000002300000
+--- user_contig_region
+alignment = 0000000000400000
+alloc-ranges = 000000000000000000000000ffffffff
+compatible = 7368617265642d646d612d706f6f6c00
+phandle = 000001b9
+reusable = 
+size = 0000000001000000
+--- video@8ad00000
+no-map = 
+phandle = 00000289
+reg = 000000008ad000000000000000500000
+--- wlan@9ae00000
+no-map = 
+phandle = 000000b0
+reg = 000000009ae000000000000001900000
+--- wlan_fw@80c00000
+no-map = 
+phandle = 00000035
+reg = 0000000080c000000000000000c00000
+--- xbl_aop_mem@80600000
+no-map = 
+phandle = 000002a9
+reg = 00000000806000000000000000260000
