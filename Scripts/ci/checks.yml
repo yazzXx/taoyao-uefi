@@ -19,9 +19,31 @@ jobs:
       - name: Syntax-check the analysis tools
         run: python -m compileall -q Tools
 
+      - name: Syntax-check the shell scripts
+        run: |
+          bash -n Scripts/build-taoyao.sh
+          bash -n Scripts/validate-acpi.sh
+
+      - name: Syntax-check the PowerShell scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($f in Get-ChildItem Scripts -Filter *.ps1) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              $f.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Host "::error file=$($f.FullName)::$($_.Message)" }
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+          Write-Host "ok: PowerShell parses cleanly"
+
       - name: Refuse commits that contain device identifiers
         run: |
-          mapfile -t files < <(git ls-files '*.md' '*.txt' '*.sh' '*.ps1')
+          mapfile -t files < <(git ls-files '*.md' '*.txt' '*.sh' '*.ps1' '*.cmd')
           python Tools/redact.py --check "${files[@]}"
 
       - name: Confirm no vendor firmware is tracked

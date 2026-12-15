@@ -4,8 +4,10 @@ Repositori kerja untuk penelitian, reverse engineering, dan pengembangan firmwar
 berbasis EDK2 bagi Xiaomi 12 Lite (codename **taoyao**, model 2203129G, SoC Snapdragon 778G /
 SM7325, platform Yupik).
 
-> **Status saat ini: TAHAP 1 (Investigasi) — selesai untuk sebagian besar bidang.**
-> Belum ada kode platform yang dikompilasi. Semua klaim di bawah ini disertai bukti yang
+> **Status saat ini: TAHAP 4 — harness ACPI runtime siap diuji di perangkat.**
+> Paket platform EDK2, empat tabel ACPI, dan satu aplikasi UEFI (`TaoyaoLauncher`)
+> sudah berhasil dibangun dan divalidasi secara mekanis. Yang belum terbukti
+> adalah eksekusinya di handset. Semua klaim di bawah ini disertai bukti yang
 > dapat direproduksi; lihat `Documentation/` dan `ReverseEngineering/`.
 
 ---
@@ -14,13 +16,15 @@ SM7325, platform Yupik).
 
 | # | Temuan | Bukti |
 |---|---|---|
-| 1 | Perangkat **sudah menjalankan stack UEFI AArch64 (EDK2)** di XBL: `DxeCore` AArch64 + 133 modul FFS | `ReverseEngineering/Reports/xbl_fv.txt` |
+| 1 | Perangkat **sudah menjalankan stack UEFI AArch64 (EDK2)** di XBL: 3 FV / 138 FFS / 342 section, berisi `DxeCore` + 94 image PE32 (91 driver, 2 aplikasi, 1 core) | `ReverseEngineering/Reports/xbl_fv.txt` |
 | 2 | Boot aplikasi utama adalah **`LinuxLoader` (PE32+ AARCH64)**, yaitu ABL Qualcomm | `Reports/abl_fv.txt`, `Tools/peinfo.py` |
-| 3 | ABL **tidak memuat ACPI sama sekali** (0 string `ACPI`/`DSDT`/`RSDP`) — handoff ke Android memakai FDT | `ReverseEngineering/REA/rea-session-01.md` |
+| 3 | Firmware vendor **tidak punya produsen tabel ACPI**: tidak ada image yang mereferensikan `gEfiAcpiTableGuid`/`gEfiAcpiTableProtocolGuid`, tidak ada section `FACP`/`APIC`/`GTDT` | `Tools/acpi_scan_vendor.py` |
 | 4 | Peta memori UEFI platform tersedia lengkap dan eksplisit (25 region DDR, diverifikasi ulang) | `Extracted/xbl/raw/raw_uefiplat.cfg.bin` |
 | 5 | Panel teridentifikasi: `l9 42 02 0a`, 1080×2400 24bpp, 4 lane DSI, DSC | `Extracted/xbl/raw/raw_Panel_L9_42_02_0a_amoled_dsc_cmd.xml.bin` |
 | 6 | **PCIe root port tidak diaktifkan** (`PCIeRPNumber` dikomentari) | `uefiplat.cfg` §PCIE |
-| 7 | UEFI Shell sudah diaktifkan di produksi (`EnableShell = 0x1`) | `uefiplat.cfg` |
+| 7 | `QcomBds` memuat jalur removable `\EFI\BOOT\BOOTAA64.EFI` dan memvalidasi machine `0xAA64` + subsystem `10` sebelum menjalankannya | disassembly `QcomBds`, `Documentation/06` §2.2 |
+| 8 | Menu BDS yang dideskripsikan `BDS_Menu.cfg` **tidak ada implementasinya** di build ini; `EnableShell = 0x1` juga tidak dapat dipenuhi karena tidak ada biner Shell di 10 partisi | `Documentation/06` §2.4 |
+| 9 | Empat tabel ACPI taoyao + `TaoyaoLauncher.efi` berhasil dibangun dan divalidasi byte-level | `Documentation/logs/06-*` |
 
 Implikasi strategis: proyek ini **bukan** pekerjaan "menulis UEFI dari nol".
 Perangkat sudah memiliki UEFI 64-bit; yang belum ada adalah **ACPI**, **BDS yang kompatibel
@@ -32,9 +36,9 @@ Windows**, dan **driver storage/display berbasis AArch64 yang bisa dipakai Windo
 
 ```
 taoyao-uefi/
-├── Platform/Xiaomi/Taoyao/    # package platform: DSC/FDF + ACPI (Tahap 3)
+├── Platform/Xiaomi/Taoyao/    # package platform: DSC/FDF + ACPI + aplikasi uji
 ├── Drivers/                   # driver AArch64 baru (belum diisi)
-├── Tools/                     # tool analisis Python (fvparse, peinfo, acpiinfo, redact)
+├── Tools/                     # tool analisis Python (fvparse, peinfo, acpiinfo, acpi_scan_vendor, redact)
 ├── ReverseEngineering/
 │   ├── REA/                   # bukti sesi REA (evidence bundle + laporan)
 │   ├── Ghidra/                # proyek/skrip Ghidra
@@ -68,8 +72,10 @@ terdistribusi di sini.
 | Ruang disk | **C: 3.8 GB, D: 8.4 GB** | masih ketat; `edk2/` dan `Build/` sengaja di D: |
 
 Hasil toolchain diverifikasi: `HelloWorld.efi` = `PE32+ executable for EFI
-(application), ARM64`, dan tabel ACPI taoyao berhasil dibangun serta divalidasi
-(`Documentation/05-edk2-platform-and-acpi.md`).
+(application), ARM64`, tabel ACPI taoyao berhasil dibangun serta divalidasi
+(`Documentation/05-edk2-platform-and-acpi.md`), dan `TaoyaoLauncher.efi` =
+`PE32+ executable for EFI (application), ARM64, 3 sections`, 32.768 byte
+(`Documentation/06-runtime-acpi-harness.md`).
 
 ## 4. Reproduksi cepat
 
@@ -96,24 +102,48 @@ EDK2_DIR=/mnt/d/taoyao-build/edk2 wsl -e bash Scripts/build-taoyao.sh
 ```
 
 Skrip akan membangun `Platform/Xiaomi/Taoyao/TaoyaoPkg.dsc`, menyalin tabel ke
-`Build/acpi/`, lalu menjalankan `Tools/acpiinfo.py` dan `Tools/fvparse.py`.
+`Build/acpi/`, menyalin payload uji ke `Build/usb/`, lalu menjalankan
+`Tools/acpiinfo.py`, `Tools/peinfo.py` dan `Tools/fvparse.py`.
 Validasi tanpa build ulang: `wsl -e bash Scripts/validate-acpi.sh`.
+
+Menyiapkan USB stick untuk uji di perangkat (Tahap 4, dari Windows):
+
+```powershell
+# volume FAT32 yang sudah diformat (pakai .cmd bila .ps1 diblokir execution policy)
+.\Scripts\make-usb-stick.cmd -Target E:\
+# atau: format dulu (minta konfirmasi huruf drive, menolak disk non-removable)
+.\Scripts\make-usb-stick.cmd -Target E:\ -Format
+# atau: hanya menyusun pohon file untuk diperiksa
+.\Scripts\make-usb-stick.cmd -Target D:\usb-tree
+```
+
+Isi stick: `\EFI\BOOT\BOOTAA64.EFI`, `\EFI\taoyao\{Facp.acpi,Madt.acpi,Gtdt.acpi,Dsdt.aml}`.
+Prosedur uji dan kriteria lulus/gagal ada di
+`Documentation/06-runtime-acpi-harness.md` §5.
 
 ## 5. Status dan kendala
 
 Sudah selesai: Tahap 1 (investigasi + inventaris), Tahap 2 (toolchain), Tahap 3
-(paket platform + ACPI). Lihat `Documentation/05-edk2-platform-and-acpi.md`.
+(paket platform + ACPI), Tahap 4 (harness ACPI runtime).
+Lihat `Documentation/05-edk2-platform-and-acpi.md` dan
+`Documentation/06-runtime-acpi-harness.md`.
 
 Belum selesai, berurutan:
 
-1. **SEC/PrePi, `ArmPlatformLib`, PSCI, MMU** — image belum bisa dijalankan sama
-   sekali. Data memori (25 region) sudah ada di `Platform/.../Include/Platform.h`.
-2. **`DxeCore` + `AcpiTableDxe`** agar tabel ACPI punya konsumen nyata.
-3. **Driver UFS** — syarat minimum agar Windows Setup dapat melihat disk.
-4. **Isi DSDT** dan GOP panel 1080x2400.
-5. **Ruang disk**: ISO Windows ARM64 ±5 GB belum bisa ditampung (C: 3.8 GB,
-   D: 8.4 GB); perlu pembersihan sebelum Tahap 6.
-6. **Submodule `CryptoPkg`/OpenSSL gagal di-init** (clone shallow di drvfs).
+1. **Uji di handset** — sisipkan stick, nyalakan, catat empat layar sesuai
+   `Documentation/06` §5. Ini satu-satunya langkah yang butuh Anda.
+2. **Urutan boot USB** — `QcomBds` membaca variabel UEFI `AttemptUSBFirst`;
+   mengisinya berarti operasi yang mempengaruhi boot, jadi menunggu keputusan
+   eksplisit (tidak ada skrip yang melakukannya).
+3. **Isi DSDT** — namespace masih kosong (36 byte); tanpa ini Windows tidak
+   punya apa pun untuk di-enumerasi. Kandidat node ada di `Documentation/06` §7.
+4. **SEC/PrePi, `ArmPlatformLib`, PSCI, MMU** — supaya image bisa menggantikan
+   firmware vendor sepenuhnya. Data memori (25 region) sudah ada di
+   `Platform/.../Include/Platform.h`.
+5. **Driver UFS** — syarat minimum agar Windows Setup dapat melihat disk.
+6. **Ruang disk**: ISO Windows ARM64 ±5 GB belum bisa ditampung (C: 3.8 GB,
+   D: 8.4 GB); perlu pembersihan sebelum tahap Windows.
+7. **Submodule `CryptoPkg`/OpenSSL gagal di-init** (clone shallow di drvfs).
    Belum menghalangi; akan menjadi blokir saat Secure Boot/TLS ditambahkan.
 
 ## 6. Aturan keselamatan
@@ -122,6 +152,9 @@ Belum selesai, berurutan:
 - Tidak ada partisi boot yang ditulis, di-flash, atau dihapus.
 - Eksperimen tulis hanya boleh dilakukan setelah: backup terverifikasi, jalur recovery
   (fastboot/EDL) dipastikan, dan persetujuan eksplisit pemilik perangkat.
+- Menulis variabel UEFI (`BootOrder`, `BootNext`, `AttemptUSBFirst`) juga termasuk
+  operasi yang mempengaruhi boot: tidak dilakukan tanpa persetujuan, meskipun
+  tidak menyentuh partisi apa pun.
 
 ## 7. Apa yang **tidak** ada di repositori ini
 

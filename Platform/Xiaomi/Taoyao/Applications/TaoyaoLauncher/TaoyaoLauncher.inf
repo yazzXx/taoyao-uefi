@@ -1,0 +1,50 @@
+## @file
+#  TaoyaoLauncher - probe the stock firmware, install the taoyao ACPI tables.
+#
+#  Builds to a standalone PE32+ AArch64 UEFI application that is copied to a
+#  FAT32 USB stick as \EFI\BOOT\BOOTAA64.EFI, where the untouched vendor
+#  QcomBds removable-media path can start it.
+#
+#  Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TaoyaoLauncher
+  FILE_GUID                      = 7c1f9e2a-3b44-4f0d-9c51-6a8d2e0b7f13
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  TaoyaoLauncher.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Platform/Xiaomi/Taoyao/TaoyaoPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  MemoryAllocationLib
+  PcdLib
+  PrintLib
+  RegisterFilterLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid              ## CONSUMES
+  gEfiGraphicsOutputProtocolGuid       ## CONSUMES
+  gEfiLoadedImageProtocolGuid          ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid     ## CONSUMES
+
+[Guids]
+  gEfiAcpi10TableGuid                  ## PRODUCES
+  gEfiAcpi20TableGuid                  ## PRODUCES
+  gEfiFileInfoGuid                     ## CONSUMES
+  gEfiGlobalVariableGuid               ## CONSUMES

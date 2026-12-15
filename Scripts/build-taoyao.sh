@@ -9,6 +9,7 @@
 #   EDK2_DIR        edk2 checkout                    (default: /mnt/d/taoyao-build/edk2)
 #   TARGET          DEBUG or RELEASE                 (default: DEBUG)
 #   CROSS_PREFIX    AArch64 GCC prefix               (default: aarch64-linux-gnu-)
+#   BUILD_THREADS   parallel compile jobs            (default: nproc)
 #
 # Copyright (c) 2026, taoyao-uefi project. SPDX-License-Identifier: MIT
 #
@@ -19,6 +20,7 @@ TAOYAO_SRC="${TAOYAO_SRC:-$(cd "${script_dir}/.." && pwd)}"
 EDK2_DIR="${EDK2_DIR:-/mnt/d/taoyao-build/edk2}"
 TARGET="${TARGET:-DEBUG}"
 CROSS_PREFIX="${CROSS_PREFIX:-aarch64-linux-gnu-}"
+BUILD_THREADS="${BUILD_THREADS:-$(nproc)}"
 LOG_DIR="${TAOYAO_SRC}/Build"
 LOG="${LOG_DIR}/build-${TARGET,,}.log"
 
@@ -82,7 +84,7 @@ build \
   -t GCC \
   -b "${TARGET}" \
   -p Platform/Xiaomi/Taoyao/TaoyaoPkg.dsc \
-  -n "$(nproc)" \
+  -n "${BUILD_THREADS}" \
   2>&1 | tee "${LOG}"
 
 echo
@@ -109,6 +111,40 @@ done
 echo
 echo "== validation =="
 python3 "${TAOYAO_SRC}/Tools/acpiinfo.py" --dir "${STAGE}"
+
+#
+# The removable-media payload: the same four tables plus the launcher that
+# installs them at runtime. Scripts/make-usb-stick.ps1 copies this directory
+# onto a FAT32 stick, so what gets tested on the handset is byte-for-byte what
+# acpiinfo.py just validated.
+#
+APP_OUT="${EDK2_DIR}/Build/Taoyao/${TARGET}_GCC/AARCH64/Platform/Xiaomi/Taoyao/Applications/TaoyaoLauncher/TaoyaoLauncher/OUTPUT/TaoyaoLauncher.efi"
+USB_STAGE="${TAOYAO_SRC}/Build/usb"
+rm -rf "${USB_STAGE}"
+mkdir -p "${USB_STAGE}"
+for blob in Facp.acpi Gtdt.acpi Madt.acpi Dsdt.aml; do
+  cp -f "${STAGE}/${blob}" "${USB_STAGE}/${blob}"
+done
+
+echo
+echo "== launcher =="
+if [ -f "${APP_OUT}" ]; then
+  cp -f "${APP_OUT}" "${USB_STAGE}/TaoyaoLauncher.efi"
+  python3 "${TAOYAO_SRC}/Tools/peinfo.py" "${USB_STAGE}/TaoyaoLauncher.efi"
+  # The handset's BDS will only start an AArch64 EFI application. A host toolchain
+  # mistake (wrong ARCH, wrong module type) would otherwise surface as a boot
+  # entry that silently does nothing.
+  desc="$(file -b "${USB_STAGE}/TaoyaoLauncher.efi")"
+  echo "  file             : ${desc}"
+  case "${desc}" in
+    "PE32+ executable for EFI (application), ARM64"*) ;;
+    *) echo "error: unexpected PE class/subsystem: ${desc}" >&2; exit 1 ;;
+  esac
+  echo "  staged: ${USB_STAGE}"
+else
+  echo "error: expected ${APP_OUT} to exist" >&2
+  exit 1
+fi
 
 #
 # The FD is what actually ships: a 3 MiB image that covers the vendor's UEFI FD

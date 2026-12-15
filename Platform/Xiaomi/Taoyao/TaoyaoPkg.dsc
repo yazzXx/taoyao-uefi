@@ -22,16 +22,24 @@
 
 #
 # Library classes used by the ACPI table module and by the AutoGen glue the
-# build tool generates for it. Nothing else is pulled in on purpose.
+# build tool generates for it, plus the UEFI application runtime used by
+# TaoyaoLauncher.
 #
 [LibraryClasses]
   BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
   BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
   DebugLib|MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf
   DebugPrintErrorLevelLib|MdePkg/Library/BaseDebugPrintErrorLevelLib/BaseDebugPrintErrorLevelLib.inf
+  DevicePathLib|MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf
+  MemoryAllocationLib|MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib.inf
   PcdLib|MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf
   PrintLib|MdePkg/Library/BasePrintLib/BasePrintLib.inf
   RegisterFilterLib|MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf
+  StackCheckLib|MdePkg/Library/StackCheckLibNull/StackCheckLibNull.inf
+  UefiApplicationEntryPoint|MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf
+  UefiBootServicesTableLib|MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf
+  UefiLib|MdePkg/Library/UefiLib/UefiLib.inf
+  UefiRuntimeServicesTableLib|MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf
 
 [Components]
   #
@@ -39,3 +47,17 @@
   # the FDF (once there is one) installs as raw ACPI sections in an FV.
   #
   Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables.inf
+
+  #
+  # Standalone UEFI application for the removable-media test path. It installs
+  # the four tables above at runtime through InstallConfigurationTable(), so it
+  # can be exercised on the handset without writing any boot partition.
+  #
+  # CompilerIntrinsicsLib is force-linked: with LTO enabled GCC turns
+  # BasePrintLib's formatting loops into calls to the C library memcpy(), which
+  # EDK2 does not link. This library supplies memcpy/memset for exactly that.
+  #
+  Platform/Xiaomi/Taoyao/Applications/TaoyaoLauncher/TaoyaoLauncher.inf {
+    <LibraryClasses>
+      NULL|MdePkg/Library/CompilerIntrinsicsLib/CompilerIntrinsicsLib.inf
+  }

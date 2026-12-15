@@ -1,0 +1,137 @@
+# Stage 4 / launcher build transcript
+# host   : WSL2 Ubuntu 26.04, aarch64-linux-gnu-gcc 15.2.0, iasl 20251212
+# edk2   : edk2-stable202611 (556dcfb466e9f05affeaff881d738807f8156d3c)
+# command: BUILD_THREADS=4 Scripts/build-taoyao.sh
+#
+# Per-object command lines are filtered out; every build.py, GenFw, FV and
+# validator line is kept verbatim.
+
+== taoyao build ==
+  source   : /mnt/c/Users/User/Documents/Default Project/taoyao-uefi
+  edk2     : /mnt/d/taoyao-build/edk2
+  target   : DEBUG / AARCH64 / GCC
+  log      : /mnt/c/Users/User/Documents/Default Project/taoyao-uefi/Build/build-debug.log
+
+Build environment: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+SOURCE_DATE_EPOCH not set - using 1797301250
+Build start time: 09:20:50, Dec.15 2026
+
+WORKSPACE        = /mnt/d/taoyao-build/edk2
+PACKAGES_PATH    = /mnt/d/taoyao-build/taoyao-src:/mnt/d/taoyao-build/edk2
+EDK_TOOLS_PATH   = /mnt/d/taoyao-build/edk2/BaseTools
+CONF_PATH        = /mnt/d/taoyao-build/edk2/Conf
+PYTHON_COMMAND   = python3
+
+
+Processing meta-data 
+.Architecture(s)  = AARCH64
+Build target     = DEBUG
+Toolchain        = GCC
+
+Active Platform          = /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/TaoyaoPkg.dsc
+..... done!
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/CompilerIntrinsicsLib/CompilerIntrinsicsLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiLib/UefiLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/StackCheckLibNull/StackCheckLibNull.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/BasePrintLib/BasePrintLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/BaseLib/BaseLib.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf [AARCH64]
+Building ... /mnt/d/taoyao-build/edk2/MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /mnt/d/taoyao-build/taoyao-src/Platform/Xiaomi/Taoyao/Applications/TaoyaoLauncher/TaoyaoLauncher.inf [AARCH64]
+make: Nothing to be done for 'tbuild'.
+
+Fd File Name:TAOYAO (/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/TAOYAO.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x300000
+   Region Name = FV
+
+Generating TAOYAO_FV FV
+
+GUID cross reference file can be found at /mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/FV/Guid.xref
+
+FV Space Information
+TAOYAO_FV [%Full] 3145728 (0x300000) total, 2288 (0x8f0) used, 3143440 (0x2ff710) free
+
+- Done -
+Build end time: 09:20:58, Dec.15 2026
+Build total time: 00:00:08
+
+
+== artifacts ==
+/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Dsdt.aml
+/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Facp.acpi
+/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Gtdt.acpi
+/mnt/d/taoyao-build/edk2/Build/Taoyao/DEBUG_GCC/AARCH64/Platform/Xiaomi/Taoyao/AcpiTables/AcpiTables/OUTPUT/Madt.acpi
+
+== validation ==
+== ACPI tables ==
+  Dsdt.aml: checksum 0xD9 is valid
+  Dsdt.aml: DSDT rev 2 len 36 oem='TAOYAO' table_id='TAOYAODS' oem_rev 1 creator='INTL'
+  DSDT: empty namespace (36 bytes, header only), as intended for this stage
+  Facp.acpi: blob is 608 bytes on disk, ACPI Length is 276 (GenFw pads the section, the Length field is authoritative)
+  Facp.acpi: checksum field is 0, AcpiTableDxe writes 0x8D on install
+  Facp.acpi: FACP rev 6 len 276 oem='TAOYAO' table_id='TAOYAO' oem_rev 1 creator='TYOU'
+  FACP: Flags=0x100000 HW_REDUCED_ACPI=True
+  FACP: ArmBootArch=0x1 ARM_PSCI_COMPLIANT=True MinorVersion=0
+  FACP: Dsdt field 0x0 (AcpiTableDxe patches it when the DSDT is installed)
+  FACP: PreferredPmProfile=0 (0 = unspecified), no reset register, PSCI resets
+  Gtdt.acpi: blob is 416 bytes on disk, ACPI Length is 96 (GenFw pads the section, the Length field is authoritative)
+  Gtdt.acpi: checksum field is 0, AcpiTableDxe writes 0x04 on install
+  Gtdt.acpi: GTDT rev 2 len 96 oem='TAOYAO' table_id='TAOYAO' oem_rev 1 creator='TYOU'
+  GTDT: secure PL1 timer GSIV=13 flags=0x2
+  GTDT: non-secure PL1 timer GSIV=14 flags=0x2
+  GTDT: virtual timer GSIV=11 flags=0x2
+  GTDT: non-secure PL2 timer GSIV=12 flags=0x2
+  GTDT: CntControlBase=0 CntReadBase=0 PlatformTimerCount=0
+  Madt.acpi: blob is 1024 bytes on disk, ACPI Length is 708 (GenFw pads the section, the Length field is authoritative)
+  Madt.acpi: checksum field is 0, AcpiTableDxe writes 0xBA on install
+  Madt.acpi: APIC rev 4 len 708 oem='TAOYAO' table_id='TAOYAO' oem_rev 1 creator='TYOU'
+  MADT: GICC[0] uid=0 mpidr=0x0 gicr=0x17A60000
+  MADT: GICC[1] uid=1 mpidr=0x100 gicr=0x17A80000
+  MADT: GICC[2] uid=2 mpidr=0x200 gicr=0x17AA0000
+  MADT: GICC[3] uid=3 mpidr=0x300 gicr=0x17AC0000
+  MADT: GICC[4] uid=4 mpidr=0x400 gicr=0x17AE0000
+  MADT: GICC[5] uid=5 mpidr=0x500 gicr=0x17B00000
+  MADT: GICC[6] uid=6 mpidr=0x600 gicr=0x17B20000
+  MADT: GICC[7] uid=7 mpidr=0x700 gicr=0x17B40000
+  MADT: GICD id=0 base=0x17A00000 version=3
+
+== PASSED ==
+  4 table(s) checked against Platform.h
+
+== launcher ==
+TaoyaoLauncher.efi                                                 PE32+  AARCH64   32768
+  file             : PE32+ executable for EFI (application), ARM64, 3 sections
+  staged: /mnt/c/Users/User/Documents/Default Project/taoyao-uefi/Build/usb
+
+== flash image ==
+== TAOYAO.fd  FV=1  FFS=2  sections=5
+
+FV @0x00000000 FFSv2 len=0x300000 files=2 prefix=
+  FFS_PAD                ffffffff-ffff-ffff-ffff-ffffffffffff  size=0x2c     
+  FREEFORM               3718f334-80ae-4839-94b2-67dc4bcef996  size=0x872      UI=TaoyaoAcpiTables
+extracted objects: 0
